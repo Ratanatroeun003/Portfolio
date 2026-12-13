@@ -1,5 +1,4 @@
 'use client';
-
 import {
   Sidebar,
   SidebarContent,
@@ -14,15 +13,9 @@ import {
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
 import { signOut } from 'next-auth/react';
-import {
-  LayoutDashboardIcon,
-  ShoppingBag,
-  User,
-  LogOut,
-  Home,
-} from 'lucide-react';
+import { User, LogOut } from 'lucide-react';
 import Link from 'next/link';
-
+import { adminNav } from '@/config/site';
 export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
@@ -31,52 +24,40 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton>
               <User />
-              <span>@trna</span>
+              <span>@troeunratana@gmail.com</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-white">Project</SidebarGroupLabel>
+          <SidebarGroupLabel>Management</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Dashboard">
-                  <Link href="/admin/dashboard">
-                    <LayoutDashboardIcon />
-                    <span>Dashboard</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Projects">
-                  <Link href="/admin/projects">
-                    <ShoppingBag />
-                    <span>Projects</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Home">
-                  <Link href="/">
-                    <Home className="h-4 w-4" />
-                    <span>Home</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              {adminNav.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton asChild tooltip={item.label}>
+                      <Link href={item.href}>
+                        <Icon className="h-4 w-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
-          <SidebarMenuItem className="mx-auto">
+          <SidebarMenuItem>
             <SidebarMenuButton
-              onClick={() => signOut({ callbackUrl: '/auth/signin' })}
+              onClick={() => signOut({ redirectTo: '/sign-in' })}
               tooltip="SignOut"
-              className="bg-destructive hover:bg-destructive/90 hover:cursor-pointer text-white"
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
             >
               <LogOut className="h-4 w-4" />
               <span>Sign Out</span>
