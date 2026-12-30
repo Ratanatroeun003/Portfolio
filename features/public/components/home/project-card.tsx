@@ -120,12 +120,7 @@ export function ProjectCard({ project, index }: Props) {
           )}
         </div>
 
-        <p
-          className={cn(
-            'mt-3 max-w-xl text-pretty text-sm leading-6 text-muted-foreground',
-            isLead ? 'line-clamp-3' : 'line-clamp-2',
-          )}
-        >
+        <p className="mt-3 max-w-xl text-pretty text-sm leading-6 text-muted-foreground">
           {project.description}
         </p>
 
