@@ -15,7 +15,7 @@ const siteTitle = 'Troeun Ratana | Full-Stack Web & Mobile Developer';
 const siteDescription =
   'Portfolio of Troeun Ratana, a full-stack web and mobile developer focused on high-performance applications and thoughtful user experiences.';
 const socialImageUrl =
-  'https://res.cloudinary.com/deiswm9jn/image/upload/c_fill,g_auto,w_1200,h_630/v1792133473/myPic.jpg';
+  'https://res.cloudinary.com/deiswm9jn/image/upload/c_limit,q_auto,f_auto/v1792133473/myPic.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -35,8 +35,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: socialImageUrl,
-        width: 1200,
-        height: 630,
         alt: 'Troeun Ratana, full-stack web and mobile developer',
       },
     ],
