@@ -1,10 +1,16 @@
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
-import { Inter } from 'next/font/google';
+import { LanguageProvider } from '@/components/language-provider';
+import { Inter, Kantumruy_Pro } from 'next/font/google';
 import { Toaster } from 'sonner';
 import type { Metadata } from 'next';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const kantumruyPro = Kantumruy_Pro({
+  subsets: ['khmer', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-khmer',
+});
 const siteTitle = 'Troeun Ratana | Full-Stack Web & Mobile Developer';
 const siteDescription =
   'Portfolio of Troeun Ratana, a full-stack web and mobile developer focused on high-performance applications and thoughtful user experiences.';
@@ -12,6 +18,9 @@ const socialImageUrl =
   'https://res.cloudinary.com/deiswm9jn/image/upload/c_fill,g_auto,w_1200,h_630/v1792133473/myPic.jpg';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+  ),
   title: {
     default: siteTitle,
     template: '%s | Troeun Ratana',
@@ -46,14 +55,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body
+        className={`${inter.variable} ${kantumruyPro.variable} font-sans`}
+        style={{
+          fontFamily: 'var(--font-inter), var(--font-khmer), sans-serif',
+        }}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
         <Toaster richColors position="top-right" />
       </body>

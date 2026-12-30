@@ -19,5 +19,6 @@ export const ContactSchema = z.object({
         .trim()
         .min(10, { message: 'Message must be at least 10 characters long.' })
         .max(1000, { message: 'Message cannot exceed 1000 characters.' }),
+    website: z.string().optional(),
 });
 export type ContactInput = z.infer<typeof ContactSchema>

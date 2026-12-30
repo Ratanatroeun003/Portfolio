@@ -17,11 +17,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { ContactSchema, ContactInput } from '@/features/public/schemas/home';
+import { useLanguage } from '@/components/language-provider';
 import { SectionHeader } from './section-header';
 import { contacts } from '@/config/site';
 import { MdEmail, MdPhone } from 'react-icons/md';
 import { SocialLinks } from './social-links';
 const ContactSection = () => {
+  const { t } = useLanguage();
   const {
     register,
     handleSubmit,
@@ -34,6 +36,7 @@ const ContactSection = () => {
       email: '',
       subject: '',
       message: '',
+      website: '',
     },
   });
   const onSubmit = async (data: ContactInput) => {
@@ -43,30 +46,28 @@ const ContactSection = () => {
         toast.error(res.message);
         return;
       }
-      toast.success('Message sent successfully. Thank you!');
+      toast.success(t.contact.successToast);
       reset();
     } catch {
-      toast.error('Failed to send your message. Please try again.');
+      toast.error(t.contact.errorToast);
     }
   };
   return (
     <section id="contact" className="w-full px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-6xl">
         <SectionHeader
-          eyebrow="Get In Touch"
-          title="Let's Connect"
-          description="Have a project in mind, a question, or just want to say hi? Feel
-            free to drop a message."
+          eyebrow={t.contact.eyebrow}
+          title={t.contact.title}
+          description={t.contact.description}
         />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
           <div className="flex flex-col justify-between space-y-6 lg:col-span-2">
             <div className="space-y-4">
               <h3 className="text-xl font-bold tracking-tight">
-                Contact Information & Socials
+                {t.contact.infoTitle}
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed sm:text-sm">
-                I am always open to discussing new opportunities, full-stack
-                applications, or collaboration ideas.
+                {t.contact.infoDescription}
               </p>
             </div>
             <ul className="space-y-4">
@@ -95,39 +96,53 @@ const ContactSection = () => {
               <SocialLinks />
             </ul>
             <div className="text-xs text-muted-foreground">
-              Typically responds within 24 hours.
+              {t.contact.responseTime}
             </div>
           </div>
           <Card className="rounded-3xl border border-border/60 bg-card/40 p-6 backdrop-blur-md sm:p-8 lg:col-span-3 shadow-xl">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+                {...register('website')}
+              />
               <FieldSet disabled={isSubmitting}>
                 <FieldGroup>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <Field>
-                      <FieldLabel>Your Name</FieldLabel>
-                      <Input {...register('name')} placeholder="Your Name" />
+                      <FieldLabel>{t.contact.nameLabel}</FieldLabel>
+                      <Input
+                        {...register('name')}
+                        placeholder={t.contact.namePlaceholder}
+                      />
                       <FieldError>{errors.name?.message}</FieldError>
                     </Field>
                     <Field>
-                      <FieldLabel>Your Email</FieldLabel>
+                      <FieldLabel>{t.contact.emailLabel}</FieldLabel>
                       <Input
                         {...register('email')}
-                        placeholder="abc@gmail.com"
+                        placeholder={t.contact.emailPlaceholder}
                       />
                       <FieldError>{errors.email?.message}</FieldError>
                     </Field>
                   </div>
                   <Field>
-                    <FieldLabel>Subject</FieldLabel>
+                    <FieldLabel>{t.contact.subjectLabel}</FieldLabel>
                     <Input
                       {...register('subject')}
-                      placeholder="Your Subject"
+                      placeholder={t.contact.subjectPlaceholder}
                     />
                     <FieldError>{errors.subject?.message}</FieldError>
                   </Field>
                   <Field>
-                    <FieldLabel>Your Message</FieldLabel>
-                    <Textarea {...register('message')} placeholder="message" />
+                    <FieldLabel>{t.contact.messageLabel}</FieldLabel>
+                    <Textarea
+                      {...register('message')}
+                      placeholder={t.contact.messagePlaceholder}
+                    />
                     <FieldError>{errors.message?.message}</FieldError>
                   </Field>
                 </FieldGroup>
@@ -138,10 +153,10 @@ const ContactSection = () => {
                 className="w-full rounded-xl h-12 font-semibold shadow-lg shadow-primary/20 transition-all duration-300"
               >
                 {isSubmitting ? (
-                  <span>Sending...</span>
+                  <span>{t.contact.sending}</span>
                 ) : (
                   <span className="flex items-center justify-center gap-2">
-                    <Send className="h-4 w-4" /> Send Message
+                    <Send className="h-4 w-4" /> {t.contact.send}
                   </span>
                 )}
               </Button>

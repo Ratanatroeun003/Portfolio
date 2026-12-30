@@ -1,9 +1,14 @@
+'use client';
+
+import type { ReactNode } from 'react';
 import { Separator } from '@/components/ui/separator';
 import { SocialLinks } from '@/features/public/components/home/social-links';
 import { ScrollToTop } from '@/components/shared/scroll-to-top';
-import { Suspense } from 'react';
-import { CurrentYear } from '../shared/Date';
-const Footer = () => {
+import { useLanguage } from '@/components/language-provider';
+
+const Footer = ({ currentYear }: { currentYear?: ReactNode }) => {
+  const { t } = useLanguage();
+
   return (
     <footer className="w-full border-t border-border/60 bg-card/20 backdrop-blur-md">
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -13,13 +18,12 @@ const Footer = () => {
               Ratana<span className="text-primary">.dev</span>
             </h3>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Full-Stack Web & Mobile Developer focused on high performance,
-              clean UI, scalable code, and modern technologies.
+              {t.footer.bio}
             </p>
           </div>
           <div className="flex flex-col space-y-3">
             <h4 className="text-sm font-bold tracking-wider text-foreground uppercase">
-              Navigation
+              {t.footer.navigation}
             </h4>
             <ul className="space-y-2 text-xs text-muted-foreground">
               <li>
@@ -27,7 +31,7 @@ const Footer = () => {
                   href="#projects"
                   className="transition-colors hover:text-primary"
                 >
-                  Featured Projects
+                  {t.footer.featuredProjects}
                 </a>
               </li>
               <li>
@@ -35,7 +39,7 @@ const Footer = () => {
                   href="#skills"
                   className="transition-colors hover:text-primary"
                 >
-                  Tech Stack
+                  {t.footer.techStack}
                 </a>
               </li>
               <li>
@@ -43,7 +47,7 @@ const Footer = () => {
                   href="#experience"
                   className="transition-colors hover:text-primary"
                 >
-                  Experience & Journey
+                  {t.footer.experienceJourney}
                 </a>
               </li>
               <li>
@@ -51,7 +55,7 @@ const Footer = () => {
                   href="#contact"
                   className="transition-colors hover:text-primary"
                 >
-                  Contact Me
+                  {t.footer.contactMe}
                 </a>
               </li>
             </ul>
@@ -59,7 +63,7 @@ const Footer = () => {
 
           <div className="flex flex-col space-y-3">
             <h4 className="text-sm font-bold tracking-wider text-foreground uppercase">
-              Technologies
+              {t.footer.technologies}
             </h4>
             <ul className="space-y-2 text-xs text-muted-foreground">
               <li>Next.js & React</li>
@@ -71,11 +75,10 @@ const Footer = () => {
 
           <div className="flex flex-col space-y-3">
             <h4 className="text-sm font-bold tracking-wider text-foreground uppercase">
-              Connect
+              {t.footer.connect}
             </h4>
             <p className="text-xs text-muted-foreground">
-              Feel free to reach out via Telegram or check out my repositories
-              on GitHub.
+              {t.footer.connectDescription}
             </p>
             <SocialLinks />
           </div>
@@ -85,13 +88,11 @@ const Footer = () => {
 
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-center text-xs text-muted-foreground sm:text-left">
-            <Suspense fallback={null}>
-              <CurrentYear />
-            </Suspense>
+            {currentYear}{' '}
             <span className="font-semibold text-foreground">
               @troeun ratana
             </span>
-            . All rights reserved. Built with Next.js & Tailwind CSS.
+            . {t.footer.rights}
           </p>
 
           <ScrollToTop />

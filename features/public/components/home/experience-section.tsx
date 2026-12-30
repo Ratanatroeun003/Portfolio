@@ -1,4 +1,6 @@
 
+'use client';
+
 import { experiences } from '@/config/site';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -9,11 +11,14 @@ import {
   MapPin,
   Sparkles,
 } from 'lucide-react';
+import { useLanguage } from '@/components/language-provider';
 
 import { SectionHeader } from './section-header';
 import { Reveal } from './reveal';
 
 export function ExperienceSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="experience"
@@ -22,18 +27,23 @@ export function ExperienceSection() {
     >
       <div className="mx-auto w-full max-w-4xl">
         <SectionHeader
-          eyebrow="My Journey"
-          title="Education & Experience"
-          description="My academic background and hands-on experience building software through personal projects."
+          eyebrow={t.experience.eyebrow}
+          title={t.experience.title}
+          description={t.experience.description}
         />
 
         <ol className="relative ml-3 space-y-8 border-l border-border/70 sm:ml-32 sm:space-y-10">
-          {experiences.map((item) => {
+          {experiences.map((item, idx) => {
             const isEducation = item.type === 'education';
+            const localized = t.experience.items[idx];
 
-            const organization = isEducation
-              ? item.institution
-              : item.company;
+            const organization =
+              localized?.organization ??
+              (isEducation ? item.institution : item.company);
+            const period = localized?.period ?? item.period;
+            const role = localized?.role ?? item.role;
+            const location = localized?.location ?? item.location;
+            const description = localized?.description ?? item.description;
 
             return (
               <li
@@ -51,7 +61,7 @@ export function ExperienceSection() {
 
                 {/* Desktop Date */}
                 <span className="absolute -left-32 top-7 hidden w-24 text-right text-xs font-medium text-muted-foreground sm:block">
-                  {item.period}
+                  {period}
                 </span>
 
                 <Reveal>
@@ -62,20 +72,22 @@ export function ExperienceSection() {
                         variant="outline"
                         className="rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
                       >
-                        {isEducation ? 'Education' : 'Personal Experience'}
+                        {isEducation
+                          ? t.experience.education
+                          : t.experience.personalExperience}
                       </Badge>
 
                       {item.current && (
                         <span className="flex items-center gap-1.5 text-xs font-medium text-primary">
                           <span className="size-1.5 animate-pulse rounded-full bg-primary" />
-                          Present
+                          {t.experience.present}
                         </span>
                       )}
                     </div>
 
                     {/* Role */}
                     <h3 className="mt-4 text-lg font-bold tracking-tight transition-colors group-hover:text-primary sm:text-xl">
-                      {item.role}
+                      {role}
                     </h3>
 
                     {/* Organization */}
@@ -87,18 +99,18 @@ export function ExperienceSection() {
                     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1.5">
                         <Calendar className="size-3.5" />
-                        {item.period}
+                        {period}
                       </span>
 
                       <span className="flex items-center gap-1.5">
                         <MapPin className="size-3.5" />
-                        {item.location}
+                        {location}
                       </span>
                     </div>
 
                     {/* Description */}
                     <p className="mt-4 text-pretty text-sm leading-7 text-muted-foreground">
-                      {item.description}
+                      {description}
                     </p>
 
                     {/* Highlights */}
@@ -106,7 +118,7 @@ export function ExperienceSection() {
                       <div className="mt-5 border-t border-border/60 pt-4">
                         <p className="mb-3 flex items-center gap-2 text-xs font-semibold text-foreground">
                           <Sparkles className="size-3.5 text-primary" />
-                          Key Highlights
+                          {t.experience.keyHighlights}
                         </p>
 
                         <ul className="flex flex-wrap gap-2">

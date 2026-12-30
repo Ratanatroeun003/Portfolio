@@ -15,7 +15,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   },
   providers: [
     Resend({
-      from: 'onboarding@resend.dev'
-    })
+      from: process.env.EMAIL_FROM ?? 'onboarding@resend.dev',
+    }),
   ],
+  callbacks: {
+    signIn({ user }) {
+      const adminEmail = process.env.ADMIN_EMAIL;
+      if (!adminEmail || !user.email) return false;
+      return user.email.toLowerCase() === adminEmail.toLowerCase();
+    },
+  },
 });

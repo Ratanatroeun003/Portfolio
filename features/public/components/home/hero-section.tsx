@@ -1,10 +1,15 @@
+'use client';
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Download } from 'lucide-react';
 import { me } from '@/config/site';
+import { useLanguage } from '@/components/language-provider';
 import { SocialLinks } from './social-links';
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       aria-labelledby="hero-title"
@@ -26,35 +31,34 @@ export function HeroSection() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
             </span>
-            Available for work
+            {t.hero.available}
           </span>
 
           <h1
             id="hero-title"
             className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl"
           >
-            Hello, I&apos;m{' '}
+            {t.hero.greetingPrefix}{' '}
             <span className="bg-linear-to-r from-primary to-primary/50 bg-clip-text text-transparent">
-              Ratana
+              {t.hero.name}
             </span>
           </h1>
 
           <p className="mt-1 text-sm font-semibold text-muted-foreground sm:text-base">
-            Full-Stack Web &amp; Mobile Developer
+            {t.hero.role}
           </p>
           <p className="mt-2 max-w-md text-pretty text-xs leading-relaxed text-muted-foreground/90 sm:text-sm">
-            Focused on high performance, clean UI, scalable code, and modern web
-            &amp; mobile technologies.
+            {t.hero.bio}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
             <Button asChild className="rounded-full">
-              <a href="#projects">View projects</a>
+              <a href="#projects">{t.hero.viewProjects}</a>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
               <a href={me.resume} download="Ratana_Resume.pdf">
                 <Download className="size-4" />
-                Resume
+                {t.hero.resume}
               </a>
             </Button>
             <SocialLinks />

@@ -1,11 +1,16 @@
+'use client';
+
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowUpRight, Download, Mail, Sparkles } from 'lucide-react';
 
 import { contacts, me } from '@/config/site';
+import { useLanguage } from '@/components/language-provider';
 import { Reveal } from './reveal';
 
 export function CtaSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="contact-cta"
@@ -38,7 +43,7 @@ export function CtaSection() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-50" />
                 <span className="relative inline-flex size-2 rounded-full bg-primary" />
               </span>
-              Open to Opportunities
+              {t.cta.badge}
             </div>
 
             {/* Heading */}
@@ -46,17 +51,15 @@ export function CtaSection() {
               id="cta-title"
               className="text-balance text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
             >
-              Have a project in mind?
+              {t.cta.titleLine1}
               <span className="mt-2 block bg-linear-to-r from-primary via-primary/80 to-foreground/70 bg-clip-text text-transparent">
-                Let&apos;s work together.
+                {t.cta.titleLine2}
               </span>
             </h2>
 
             {/* Description */}
             <p className="mt-6 max-w-xl text-pretty text-sm leading-7 text-muted-foreground sm:text-base">
-              I&apos;m interested in building modern web applications, exploring
-              new technologies, and collaborating on meaningful projects.
-              Let&apos;s create something great together.
+              {t.cta.description}
             </p>
 
             {/* Actions */}
@@ -68,7 +71,7 @@ export function CtaSection() {
               >
                 <a href={`mailto:${contacts.email}`}>
                   <Mail className="mr-2 size-4" />
-                  Let&apos;s Talk
+                  {t.cta.letsTalk}
                   <ArrowUpRight className="ml-2 size-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                 </a>
               </Button>
@@ -81,7 +84,7 @@ export function CtaSection() {
               >
                 <a href={me.resume} download="Troeun_Ratana_Resume.pdf">
                   <Download className="mr-2 size-4" />
-                  Download Resume
+                  {t.cta.downloadResume}
                 </a>
               </Button>
             </div>
@@ -89,7 +92,7 @@ export function CtaSection() {
             {/* Bottom Note */}
             <div className="mt-10 flex items-center gap-2 text-xs text-muted-foreground">
               <Sparkles className="size-3.5 text-primary" />
-              <span>Always excited to connect and build something new.</span>
+              <span>{t.cta.note}</span>
             </div>
           </div>
         </Card>

@@ -1,8 +1,11 @@
+'use client';
+
 import Image from 'next/image';
 import { ArrowUpRight, Code, ExternalLink, FolderCode } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/components/language-provider';
 
 type Props = {
   index: number;
@@ -18,6 +21,7 @@ type Props = {
 };
 
 export function ProjectCard({ project, index }: Props) {
+  const { t } = useLanguage();
   const isLead = index === 0;
   const href = project.demoUrl ?? project.githubUrl;
 
@@ -64,7 +68,7 @@ export function ProjectCard({ project, index }: Props) {
 
         {project.featured && (
           <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary backdrop-blur-md">
-            Featured
+            {t.projects.featured}
           </span>
         )}
       </div>
@@ -139,7 +143,7 @@ export function ProjectCard({ project, index }: Props) {
                   rel="noopener noreferrer"
                 >
                   <ExternalLink className="size-4" />
-                  Live Demo
+                  {t.projects.liveDemo}
                 </a>
               </Button>
             )}
@@ -157,7 +161,7 @@ export function ProjectCard({ project, index }: Props) {
                   rel="noopener noreferrer"
                 >
                   <Code className="size-4" />
-                  Source
+                  {t.projects.source}
                 </a>
               </Button>
             )}
